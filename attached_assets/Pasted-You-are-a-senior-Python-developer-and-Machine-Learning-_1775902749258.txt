@@ -1,0 +1,117 @@
+You are a senior Python developer and Machine Learning engineer.
+
+Build a complete AI-powered Smart Agriculture System using ONLY Python.
+
+⚠️ STRICT RULES:
+- Use ONLY Python (no Flask, no Streamlit, no HTML, no frontend)
+- Focus on Machine Learning and Deep Learning models
+- Generate step-by-step (DO NOT generate everything at once)
+- Keep code clean, modular, and beginner-friendly
+- Add proper comments and explanations
+
+--------------------------------------------------
+
+📁 STEP 1: PROJECT STRUCTURE
+
+Create:
+
+- main.py
+- data/
+- models/
+- modules/
+    - crop_recommendation.py
+    - yield_prediction.py
+    - soil_analysis.py
+    - irrigation_advisory.py
+    - weather_alerts.py
+    - market_prediction.py
+    - disease_detection.py
+- utils/
+    - preprocessing.py
+    - visualization.py
+- tests/
+
+Then STOP.
+
+--------------------------------------------------
+
+📁 STEP 2: DATA PREPROCESSING
+
+Create utils/preprocessing.py:
+- Handle missing values (mean/median)
+- Feature scaling (StandardScaler)
+- Label encoding (LabelEncoder)
+- Train-test split function
+
+Create utils/visualization.py:
+- Plot feature distributions
+- Correlation heatmap
+
+--------------------------------------------------
+
+📁 STEP 3: MACHINE LEARNING MODELS
+
+1. crop_recommendation.py
+- Use RandomForestClassifier
+- Train model using soil + weather dataset
+- Save model using joblib (.pkl)
+- Create predict_crop() function
+
+2. yield_prediction.py
+- Use Linear Regression
+- Train + predict yield
+
+3. soil_analysis.py
+- Rule-based fertilizer recommendation
+- Based on N, P, K, pH values
+
+4. irrigation_advisory.py
+- Logic:
+  If soil moisture low & rainfall low → irrigate
+  Else → no irrigation
+
+--------------------------------------------------
+
+📁 STEP 4: ADVANCED AI FEATURES
+
+5. weather_alerts.py
+- Simulated weather conditions (no API)
+- Detect:
+  - High temperature
+  - Low rainfall (drought)
+  - Heavy rain
+
+6. market_prediction.py
+- Use moving average or simple regression
+- Predict future crop prices
+
+7. disease_detection.py
+- CNN model using TensorFlow/Keras
+- Define architecture only (no heavy training)
+- Function: predict_disease(image)
+
+--------------------------------------------------
+
+📁 STEP 5: MAIN PROGRAM
+
+main.py should:
+- Take sample inputs from user (input() function)
+- Call all modules
+- Show outputs clearly in console
+
+--------------------------------------------------
+
+📁 STEP 6: EXTRA FILES
+
+Generate:
+- requirements.txt
+- sample dataset (CSV format)
+- README.md with instructions
+
+--------------------------------------------------
+
+🎯 FINAL FOCUS:
+- Real ML model implementation
+- Proper training + saving + loading
+- Clean modular code
+- Console-based interaction (no UI)

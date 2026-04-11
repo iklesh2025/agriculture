@@ -1,22 +1,36 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Smart Agriculture AI System API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: crop
+    description: Crop recommendation
+  - name: yield
+    description: Yield prediction
+  - name: soil
+    description: Soil analysis
+  - name: irrigation
+    description: Irrigation advisory
+  - name: weather
+    description: Weather alerts
+  - name: market
+    description: Market price prediction
+  - name: disease
+    description: Disease detection
+  - name: dashboard
+    description: Dashboard summary
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +38,153 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /crop/recommend:
+    post:
+      operationId: recommendCrop
+      tags: [crop]
+      summary: Recommend the best crop based on soil and weather inputs
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CropRecommendationInput"
+      responses:
+        "200":
+          description: Crop recommendation result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CropRecommendationResult"
+
+  /yield/predict:
+    post:
+      operationId: predictYield
+      tags: [yield]
+      summary: Predict crop yield based on inputs
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/YieldPredictionInput"
+      responses:
+        "200":
+          description: Yield prediction result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/YieldPredictionResult"
+
+  /soil/analyze:
+    post:
+      operationId: analyzeSoil
+      tags: [soil]
+      summary: Analyze soil and recommend fertilizers
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SoilAnalysisInput"
+      responses:
+        "200":
+          description: Soil analysis result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SoilAnalysisResult"
+
+  /irrigation/advise:
+    post:
+      operationId: irrigationAdvise
+      tags: [irrigation]
+      summary: Get irrigation advisory based on soil moisture and rainfall
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/IrrigationInput"
+      responses:
+        "200":
+          description: Irrigation advisory
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/IrrigationResult"
+
+  /weather/alerts:
+    post:
+      operationId: getWeatherAlerts
+      tags: [weather]
+      summary: Get weather alerts based on current conditions
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WeatherInput"
+      responses:
+        "200":
+          description: Weather alerts
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WeatherResult"
+
+  /market/predict:
+    post:
+      operationId: predictMarketPrice
+      tags: [market]
+      summary: Predict future market price for a crop
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MarketPredictionInput"
+      responses:
+        "200":
+          description: Market price prediction
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MarketPredictionResult"
+
+  /disease/detect:
+    post:
+      operationId: detectDisease
+      tags: [disease]
+      summary: Detect plant disease from symptoms
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DiseaseDetectionInput"
+      responses:
+        "200":
+          description: Disease detection result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DiseaseDetectionResult"
+
+  /dashboard/summary:
+    get:
+      operationId: getDashboardSummary
+      tags: [dashboard]
+      summary: Get dashboard summary with recent analyses and stats
+      responses:
+        "200":
+          description: Dashboard summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardSummary"
+
 components:
   schemas:
     HealthStatus:
@@ -31,6 +192,356 @@ components:
       properties:
         status:
           type: string
-      required:
-        - status
+      required: [status]
 
+    CropRecommendationInput:
+      type: object
+      properties:
+        nitrogen:
+          type: number
+          description: Nitrogen content in soil (kg/ha)
+        phosphorus:
+          type: number
+          description: Phosphorus content in soil (kg/ha)
+        potassium:
+          type: number
+          description: Potassium content in soil (kg/ha)
+        temperature:
+          type: number
+          description: Average temperature (Celsius)
+        humidity:
+          type: number
+          description: Relative humidity (%)
+        ph:
+          type: number
+          description: Soil pH level
+        rainfall:
+          type: number
+          description: Annual rainfall (mm)
+      required: [nitrogen, phosphorus, potassium, temperature, humidity, ph, rainfall]
+
+    CropRecommendationResult:
+      type: object
+      properties:
+        recommendedCrop:
+          type: string
+        confidence:
+          type: number
+        alternativeCrops:
+          type: array
+          items:
+            type: object
+            properties:
+              crop:
+                type: string
+              probability:
+                type: number
+            required: [crop, probability]
+        insights:
+          type: string
+      required: [recommendedCrop, confidence, alternativeCrops, insights]
+
+    YieldPredictionInput:
+      type: object
+      properties:
+        crop:
+          type: string
+        area:
+          type: number
+          description: Area in hectares
+        rainfall:
+          type: number
+        temperature:
+          type: number
+        fertilizer:
+          type: number
+          description: Fertilizer used (kg/ha)
+        pesticide:
+          type: number
+          description: Pesticide used (kg/ha)
+      required: [crop, area, rainfall, temperature, fertilizer, pesticide]
+
+    YieldPredictionResult:
+      type: object
+      properties:
+        predictedYield:
+          type: number
+          description: Predicted yield in tonnes
+        yieldPerHectare:
+          type: number
+        confidence:
+          type: number
+        factors:
+          type: array
+          items:
+            type: object
+            properties:
+              factor:
+                type: string
+              impact:
+                type: string
+              value:
+                type: number
+            required: [factor, impact, value]
+      required: [predictedYield, yieldPerHectare, confidence, factors]
+
+    SoilAnalysisInput:
+      type: object
+      properties:
+        nitrogen:
+          type: number
+        phosphorus:
+          type: number
+        potassium:
+          type: number
+        ph:
+          type: number
+        organicMatter:
+          type: number
+          description: Organic matter percentage
+        cropType:
+          type: string
+      required: [nitrogen, phosphorus, potassium, ph, organicMatter, cropType]
+
+    SoilAnalysisResult:
+      type: object
+      properties:
+        soilHealth:
+          type: string
+          enum: [Excellent, Good, Fair, Poor]
+        soilType:
+          type: string
+        fertilizers:
+          type: array
+          items:
+            type: object
+            properties:
+              name:
+                type: string
+              quantity:
+                type: string
+              reason:
+                type: string
+            required: [name, quantity, reason]
+        recommendations:
+          type: array
+          items:
+            type: string
+        phStatus:
+          type: string
+      required: [soilHealth, soilType, fertilizers, recommendations, phStatus]
+
+    IrrigationInput:
+      type: object
+      properties:
+        soilMoisture:
+          type: number
+          description: Soil moisture percentage
+        rainfall:
+          type: number
+          description: Recent rainfall (mm)
+        temperature:
+          type: number
+        cropStage:
+          type: string
+          enum: [Seedling, Vegetative, Flowering, Fruiting, Harvesting]
+        cropType:
+          type: string
+      required: [soilMoisture, rainfall, temperature, cropStage, cropType]
+
+    IrrigationResult:
+      type: object
+      properties:
+        shouldIrrigate:
+          type: boolean
+        urgency:
+          type: string
+          enum: [Immediate, Soon, Not Required, Optional]
+        waterAmount:
+          type: number
+          description: Recommended water amount in mm
+        frequency:
+          type: string
+        reasoning:
+          type: string
+        nextCheckIn:
+          type: string
+      required: [shouldIrrigate, urgency, waterAmount, frequency, reasoning, nextCheckIn]
+
+    WeatherInput:
+      type: object
+      properties:
+        temperature:
+          type: number
+        humidity:
+          type: number
+        rainfall:
+          type: number
+        windSpeed:
+          type: number
+        pressure:
+          type: number
+      required: [temperature, humidity, rainfall, windSpeed, pressure]
+
+    WeatherResult:
+      type: object
+      properties:
+        riskLevel:
+          type: string
+          enum: [Low, Medium, High, Critical]
+        alerts:
+          type: array
+          items:
+            type: object
+            properties:
+              type:
+                type: string
+              severity:
+                type: string
+              message:
+                type: string
+              action:
+                type: string
+            required: [type, severity, message, action]
+        forecast:
+          type: string
+        farmingAdvice:
+          type: string
+      required: [riskLevel, alerts, forecast, farmingAdvice]
+
+    MarketPredictionInput:
+      type: object
+      properties:
+        crop:
+          type: string
+        currentPrice:
+          type: number
+          description: Current market price per quintal
+        historicalPrices:
+          type: array
+          items:
+            type: number
+          description: Last 6 months prices
+        season:
+          type: string
+          enum: [Kharif, Rabi, Zaid]
+        region:
+          type: string
+      required: [crop, currentPrice, historicalPrices, season, region]
+
+    MarketPredictionResult:
+      type: object
+      properties:
+        predictedPrice:
+          type: number
+        priceChange:
+          type: number
+          description: Percentage change
+        trend:
+          type: string
+          enum: [Rising, Falling, Stable]
+        confidence:
+          type: number
+        monthlyForecast:
+          type: array
+          items:
+            type: object
+            properties:
+              month:
+                type: string
+              price:
+                type: number
+            required: [month, price]
+        sellAdvice:
+          type: string
+      required: [predictedPrice, priceChange, trend, confidence, monthlyForecast, sellAdvice]
+
+    DiseaseDetectionInput:
+      type: object
+      properties:
+        cropType:
+          type: string
+        symptoms:
+          type: array
+          items:
+            type: string
+          description: List of observed symptoms
+        affectedArea:
+          type: string
+          enum: [Leaves, Stem, Roots, Fruits, Whole Plant]
+        severity:
+          type: string
+          enum: [Mild, Moderate, Severe]
+      required: [cropType, symptoms, affectedArea, severity]
+
+    DiseaseDetectionResult:
+      type: object
+      properties:
+        detectedDisease:
+          type: string
+        confidence:
+          type: number
+        diseaseType:
+          type: string
+          enum: [Fungal, Bacterial, Viral, Pest, Nutritional, Environmental]
+        treatments:
+          type: array
+          items:
+            type: object
+            properties:
+              method:
+                type: string
+              description:
+                type: string
+              priority:
+                type: string
+            required: [method, description, priority]
+        preventiveMeasures:
+          type: array
+          items:
+            type: string
+        spreadRisk:
+          type: string
+          enum: [Low, Medium, High]
+      required: [detectedDisease, confidence, diseaseType, treatments, preventiveMeasures, spreadRisk]
+
+    DashboardSummary:
+      type: object
+      properties:
+        totalAnalyses:
+          type: integer
+        cropRecommendations:
+          type: integer
+        activeFarmAlerts:
+          type: integer
+        avgYieldImprovement:
+          type: number
+        topCrops:
+          type: array
+          items:
+            type: object
+            properties:
+              crop:
+                type: string
+              count:
+                type: integer
+              avgYield:
+                type: number
+            required: [crop, count, avgYield]
+        recentAlerts:
+          type: array
+          items:
+            type: object
+            properties:
+              type:
+                type: string
+              message:
+                type: string
+              timestamp:
+                type: string
+            required: [type, message, timestamp]
+        seasonalInsight:
+          type: string
+        marketTrend:
+          type: string
+      required: [totalAnalyses, cropRecommendations, activeFarmAlerts, avgYieldImprovement, topCrops, recentAlerts, seasonalInsight, marketTrend]
