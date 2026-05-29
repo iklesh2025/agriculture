@@ -41,6 +41,9 @@ testem.log
 .DS_Store
 Thumbs.db
 api_key(agri-intel).txt
+api_agtiintel.txt
+.env
+.env.*
 
 .cursor/rules/nx-rules.mdc
 .github/instructions/nx.instructions.md
