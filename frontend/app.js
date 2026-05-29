@@ -8,6 +8,9 @@
     }
     if (window.location.protocol === "http:" || window.location.protocol === "https:") {
       const host = window.location.hostname || "localhost";
+      if (host !== "localhost" && host !== "127.0.0.1") {
+        return window.location.origin;
+      }
       return `${window.location.protocol}//${host}:8000`;
     }
     return "http://localhost:8000";
