@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AgriIntel - Weather Alerts</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css?v=20260516a" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="sidebar__brand">
+          <span class="icon icon--accent">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 3c4.97 0 9 4.03 9 9 0 4.5-3.3 8.25-7.63 8.9-.52.08-.92-.35-.92-.87v-2.27c0-.64.31-1.24.83-1.6 1.44-1 2.37-2.67 2.37-4.56 0-3.03-2.47-5.5-5.5-5.5S6.5 8.57 6.5 11.6c0 1.89.93 3.56 2.37 4.56.52.36.83.96.83 1.6v2.27c0 .52-.4.95-.92.87C6.3 20.25 3 16.5 3 12c0-4.97 4.03-9 9-9z"
+              />
+            </svg>
+          </span>
+          <span class="sidebar__title">AgriIntel</span>
+        </div>
+        <nav class="sidebar__nav">
+          <a class="nav-link" href="./index.html">
+            <span class="icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 11h7V4H4v7zm0 9h7v-7H4v7zm9 0h7V13h-7v7zm0-16v7h7V4h-7z" />
+              </svg>
+            </span>
+            Dashboard
+          </a>
+          <a class="nav-link" href="./crop.html">
+            <span class="icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2c3.87 0 7 3.13 7 7 0 3.4-2.4 6.24-5.6 6.87v4.13h-2.8v-4.13C7.4 15.24 5 12.4 5 9c0-3.87 3.13-7 7-7z" />
+              </svg>
+            </span>
+            Crop Recommendation
+          </a>
+          <a class="nav-link" href="./yield.html">
+            <span class="icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 18h3V6H4v12zm6 0h3V10h-3v8zm6 0h3V3h-3v15z" />
+              </svg>
+            </span>
+            Yield Prediction
+          </a>
+          <a class="nav-link" href="./soil.html">
+            <span class="icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2c2.76 0 5 2.24 5 5 0 1.27-.48 2.43-1.27 3.3l3.97 6.87-2.43 1.4-3.7-6.4c-.52.22-1.08.33-1.67.33-2.76 0-5-2.24-5-5s2.24-5 5-5z" />
+              </svg>
+            </span>
+            Soil Analysis
+          </a>
+          <a class="nav-link" href="./irrigation.html">
+            <span class="icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2c2.76 0 5 2.24 5 5 0 3.87-5 9-5 9S7 10.87 7 7c0-2.76 2.24-5 5-5zm0 20c-4.4 0-8-1.79-8-4 0-1.4 1.47-2.64 3.67-3.37l1.33 1.9c-.82.32-1.5.76-1.5 1.47 0 1.1 2.24 2 4.5 2s4.5-.9 4.5-2c0-.71-.68-1.15-1.5-1.47l1.33-1.9C18.53 15.36 20 16.6 20 18c0 2.21-3.6 4-8 4z" />
+              </svg>
+            </span>
+            Irrigation Advisory
+          </a>
+          <a class="nav-link nav-link--active" href="./weather.html">
+            <span class="icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 15a6 6 0 0111.6-2H19a4 4 0 010 8H7a5 5 0 01-1-10z" />
+              </svg>
+            </span>
+            Weather Alerts
+          </a>
+          <a class="nav-link" href="./market.html">
+            <span class="icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 18h16v2H4v-2zm0-5h10v2H4v-2zm0-5h16v2H4V8z" />
+              </svg>
+            </span>
+            Market Trends
+          </a>
+          <a class="nav-link" href="./history.html">
+            <span class="icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 6a6 6 0 1 1-4.24 10.24l-1.42 1.42A8 8 0 1 0 4 12h2a6 6 0 0 1 6-6zm1 1h-2v6l5 3 1-1.73-4-2.27z" />
+              </svg>
+            </span>
+            Crop History
+          </a>
+          <a class="nav-link" href="./access.html">
+            <span class="icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 5h-2v6l5 3 1-1.73-4-2.27z" />
+              </svg>
+            </span>
+            Access History
+          </a>
+          <a class="nav-link" href="./disease.html">
+            <span class="icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M14 7h7v2h-5v5h-2V7zM3 16c0-4.42 3.58-8 8-8h1V6h-1c-5.52 0-10 4.48-10 10v1h2v-1z" />
+              </svg>
+            </span>
+            Disease Detection
+          </a>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <header class="page-header">
+          <h1>Weather Alerts</h1>
+          <p>Track risk levels and act early on severe conditions.</p>
+        </header>
+
+        <section class="stat-grid">
+          <article class="card">
+            <p class="label">Risk Level</p>
+            <h3>High</h3>
+            <p class="card__text">Heat stress forecast</p>
+          </article>
+          <article class="card">
+            <p class="label">Humidity</p>
+            <h3>78%</h3>
+            <p class="card__text">Disease risk elevated</p>
+          </article>
+          <article class="card">
+            <p class="label">Wind Speed</p>
+            <h3>18 km/h</h3>
+            <p class="card__text">Spray drift caution</p>
+          </article>
+        </section>
+
+        <section class="panel-grid">
+          <article class="card card--panel">
+            <div class="card__header">
+              <div>
+                <h2>Active Alerts</h2>
+                <p>Weather events requiring immediate attention.</p>
+              </div>
+            </div>
+            <div class="alert-list">
+              <div class="alert">
+                <span class="icon icon--warning">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z" />
+                  </svg>
+                </span>
+                <div>
+                  <strong>Heatwave alert for next 48 hours</strong>
+                  <span>Increase irrigation frequency</span>
+                </div>
+              </div>
+              <div class="alert">
+                <span class="icon icon--info">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M11 7h2v2h-2V7zm0 4h2v6h-2v-6zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" />
+                  </svg>
+                </span>
+                <div>
+                  <strong>Light rainfall expected</strong>
+                  <span>Delay fertilizer top-up by 2 days</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card card--panel">
+            <div class="card__header">
+              <div>
+                <h2>5-Day Outlook</h2>
+                <p>Plan tasks around likely shifts in conditions.</p>
+              </div>
+            </div>
+            <div class="list">
+              <div class="list-item">
+                <div class="list-item__left">
+                  <strong>Day 1</strong>
+                  <span>Sunny · 34°C</span>
+                </div>
+                <div class="list-item__right">
+                  <span>High heat stress</span>
+                </div>
+              </div>
+              <div class="list-item">
+                <div class="list-item__left">
+                  <strong>Day 2</strong>
+                  <span>Cloudy · 31°C</span>
+                </div>
+                <div class="list-item__right">
+                  <span>Moderate humidity</span>
+                </div>
+              </div>
+              <div class="list-item">
+                <div class="list-item__left">
+                  <strong>Day 3</strong>
+                  <span>Light rain · 28°C</span>
+                </div>
+                <div class="list-item__right">
+                  <span>Reduce irrigation</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+      <script src="./app.js?v=20260516a"></script>
+  </body>
+</html>
+
+
+
+

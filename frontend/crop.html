@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AgriIntel - Crop Recommendation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css?v=20260516c" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="sidebar__brand">
+          <span class="icon icon--accent">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 3c4.97 0 9 4.03 9 9 0 4.5-3.3 8.25-7.63 8.9-.52.08-.92-.35-.92-.87v-2.27c0-.64.31-1.24.83-1.6 1.44-1 2.37-2.67 2.37-4.56 0-3.03-2.47-5.5-5.5-5.5S6.5 8.57 6.5 11.6c0 1.89.93 3.56 2.37 4.56.52.36.83.96.83 1.6v2.27c0 .52-.4.95-.92.87C6.3 20.25 3 16.5 3 12c0-4.97 4.03-9 9-9z"
+              />
+            </svg>
+          </span>
+          <span class="sidebar__title">AgriIntel</span>
+        </div>
+        <nav class="sidebar__nav">
+          <a class="nav-link" href="./index.html">
+            <span class="icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 11h7V4H4v7zm0 9h7v-7H4v7zm9 0h7V13h-7v7zm0-16v7h7V4h-7z" />
+              </svg>
+            </span>
+            Dashboard
+          </a>
+          <a class="nav-link nav-link--active" href="./crop.html">
+            <span class="icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2c3.87 0 7 3.13 7 7 0 3.4-2.4 6.24-5.6 6.87v4.13h-2.8v-4.13C7.4 15.24 5 12.4 5 9c0-3.87 3.13-7 7-7z" />
+              </svg>
+            </span>
+            Crop Recommendation
+          </a>
+          <a class="nav-link" href="./yield.html">
+            <span class="icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 18h3V6H4v12zm6 0h3V10h-3v8zm6 0h3V3h-3v15z" />
+              </svg>
+            </span>
+            Yield Prediction
+          </a>
+          <a class="nav-link" href="./soil.html">
+            <span class="icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2c2.76 0 5 2.24 5 5 0 1.27-.48 2.43-1.27 3.3l3.97 6.87-2.43 1.4-3.7-6.4c-.52.22-1.08.33-1.67.33-2.76 0-5-2.24-5-5s2.24-5 5-5z" />
+              </svg>
+            </span>
+            Soil Analysis
+          </a>
+          <a class="nav-link" href="./irrigation.html">
+            <span class="icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2c2.76 0 5 2.24 5 5 0 3.87-5 9-5 9S7 10.87 7 7c0-2.76 2.24-5 5-5zm0 20c-4.4 0-8-1.79-8-4 0-1.4 1.47-2.64 3.67-3.37l1.33 1.9c-.82.32-1.5.76-1.5 1.47 0 1.1 2.24 2 4.5 2s4.5-.9 4.5-2c0-.71-.68-1.15-1.5-1.47l1.33-1.9C18.53 15.36 20 16.6 20 18c0 2.21-3.6 4-8 4z" />
+              </svg>
+            </span>
+            Irrigation Advisory
+          </a>
+          <a class="nav-link" href="./weather.html">
+            <span class="icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 15a6 6 0 0111.6-2H19a4 4 0 010 8H7a5 5 0 01-1-10z" />
+              </svg>
+            </span>
+            Weather Alerts
+          </a>
+          <a class="nav-link" href="./market.html">
+            <span class="icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 18h16v2H4v-2zm0-5h10v2H4v-2zm0-5h16v2H4V8z" />
+              </svg>
+            </span>
+            Market Trends
+          </a>
+          <a class="nav-link" href="./history.html">
+            <span class="icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 6a6 6 0 1 1-4.24 10.24l-1.42 1.42A8 8 0 1 0 4 12h2a6 6 0 0 1 6-6zm1 1h-2v6l5 3 1-1.73-4-2.27z" />
+              </svg>
+            </span>
+            Crop History
+          </a>
+          <a class="nav-link" href="./access.html">
+            <span class="icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 5h-2v6l5 3 1-1.73-4-2.27z" />
+              </svg>
+            </span>
+            Access History
+          </a>
+          <a class="nav-link" href="./disease.html">
+            <span class="icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M14 7h7v2h-5v5h-2V7zM3 16c0-4.42 3.58-8 8-8h1V6h-1c-5.52 0-10 4.48-10 10v1h2v-1z" />
+              </svg>
+            </span>
+            Disease Detection
+          </a>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <header class="page-header">
+          <h1>Crop Recommendation</h1>
+          <p>Match soil and climate inputs to the best-performing crops.</p>
+        </header>
+
+        <section class="panel-grid">
+          <article class="card card--panel">
+            <div class="card__header">
+              <div>
+                <h2>Soil & Climate Inputs</h2>
+                <p>Update values to generate a live crop recommendation.</p>
+              </div>
+            </div>
+            <form id="crop-form" class="prediction-form">
+              <label>Soil Nitrogen (kg/ha)<input type="number" id="crop-nitrogen" min="0" step="1" value="64" required /></label>
+              <label>Soil Phosphorus (kg/ha)<input type="number" id="crop-phosphorus" min="0" step="1" value="35" required /></label>
+              <label>Soil Potassium (kg/ha)<input type="number" id="crop-potassium" min="0" step="1" value="40" required /></label>
+              <label>Avg Temperature (C)<input type="number" id="crop-temperature" min="5" step="0.1" value="27" required /></label>
+              <label>Humidity (%)<input type="number" id="crop-humidity" min="10" max="100" step="1" value="72" required /></label>
+              <label>Soil pH<input type="number" id="crop-ph" min="3" max="10" step="0.1" value="6.4" required /></label>
+              <label>Rainfall (mm)<input type="number" id="crop-rainfall" min="0" step="1" value="180" required /></label>
+              <label>Soil Type<input type="text" id="crop-soil-type" value="Loamy" required /></label>
+              <label>Organic Matter (%)<input type="number" id="crop-organic-matter" min="0" step="0.1" value="2.1" required /></label>
+              <div class="prediction-actions">
+                <button type="submit" class="predict-btn">Get Recommendation</button>
+                <button type="button" id="use-area-climate" class="predict-btn predict-btn--ghost">Use Area Climate</button>
+                <button type="button" id="reset-crop" class="predict-btn predict-btn--ghost">Reset</button>
+              </div>
+            </form>
+            <p id="crop-note" class="prediction-note">Ready to recommend for your saved area and soil profile.</p>
+          </article>
+
+          <article class="card card--panel">
+            <div class="card__header">
+              <div>
+                <h2>Recommended Crop Mix</h2>
+                <p>Primary and alternative crops based on inputs.</p>
+              </div>
+            </div>
+            <div class="stat-grid">
+              <div class="card crop-image-card">
+                <img id="crop-primary-image" class="crop-photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Rice_Field.jpg?width=640" alt="Rice crop" loading="lazy" />
+                <p class="label">Primary Choice</p>
+                <h3 id="crop-primary">Rice</h3>
+                <p id="crop-confidence" class="card__text">Confidence: 82%</p>
+              </div>
+              <div class="card crop-image-card">
+                <img id="crop-alt-1-image" class="crop-photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Sorghum_6364.jpg?width=640" alt="Millet crop" loading="lazy" />
+                <p class="label">Alternate</p>
+                <h3 id="crop-alt-1">Millet</h3>
+                <p id="crop-alt-1-conf" class="card__text">Confidence: 58%</p>
+              </div>
+              <div class="card crop-image-card">
+                <img id="crop-alt-2-image" class="crop-photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/A_field_of_maize_-_geograph.org.uk_-_231188.jpg?width=640" alt="Maize crop" loading="lazy" />
+                <p class="label">Alternate</p>
+                <h3 id="crop-alt-2">Maize</h3>
+                <p id="crop-alt-2-conf" class="card__text">Confidence: 51%</p>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section class="crop-card-grid" aria-label="Crop opportunity cards">
+          <article class="card crop-info-card">
+            <img class="crop-info-card__image" src="https://commons.wikimedia.org/wiki/Special:FilePath/Field_of_ripe_wheat_at_Willingale,_Essex,_England.jpg?width=640" alt="Wheat crop field" loading="lazy" />
+            <div class="crop-info-card__body">
+              <h3>Wheat</h3>
+              <div class="crop-metrics">
+                <div class="crop-metric"><span>Profit</span><strong>Rs 42,000/acre</strong></div>
+                <div class="crop-metric"><span>Water requirement</span><strong>Medium</strong></div>
+                <div class="crop-metric"><span>Season</span><strong>Rabi</strong></div>
+                <div class="crop-metric"><span>Suitability score</span><strong>88%</strong></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card crop-info-card">
+            <img class="crop-info-card__image" src="https://commons.wikimedia.org/wiki/Special:FilePath/Rice_Field.jpg?width=640" alt="Rice crop field" loading="lazy" />
+            <div class="crop-info-card__body">
+              <h3>Rice</h3>
+              <div class="crop-metrics">
+                <div class="crop-metric"><span>Profit</span><strong>Rs 36,000/acre</strong></div>
+                <div class="crop-metric"><span>Water requirement</span><strong>High</strong></div>
+                <div class="crop-metric"><span>Season</span><strong>Kharif</strong></div>
+                <div class="crop-metric"><span>Suitability score</span><strong>84%</strong></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card crop-info-card">
+            <img class="crop-info-card__image" src="https://commons.wikimedia.org/wiki/Special:FilePath/Cotton_field_kv05.jpg?width=640" alt="Cotton crop field" loading="lazy" />
+            <div class="crop-info-card__body">
+              <h3>Cotton</h3>
+              <div class="crop-metrics">
+                <div class="crop-metric"><span>Profit</span><strong>Rs 55,000/acre</strong></div>
+                <div class="crop-metric"><span>Water requirement</span><strong>Medium-low</strong></div>
+                <div class="crop-metric"><span>Season</span><strong>Kharif</strong></div>
+                <div class="crop-metric"><span>Suitability score</span><strong>91%</strong></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card crop-info-card">
+            <img class="crop-info-card__image" src="https://commons.wikimedia.org/wiki/Special:FilePath/Tomatoes_in_the_field_(4648307711).jpg?width=640" alt="Tomato crop field" loading="lazy" />
+            <div class="crop-info-card__body">
+              <h3>Tomato</h3>
+              <div class="crop-metrics">
+                <div class="crop-metric"><span>Profit</span><strong>Rs 78,000/acre</strong></div>
+                <div class="crop-metric"><span>Water requirement</span><strong>Medium</strong></div>
+                <div class="crop-metric"><span>Season</span><strong>Zaid / Rabi</strong></div>
+                <div class="crop-metric"><span>Suitability score</span><strong>86%</strong></div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section class="insight-grid">
+          <article class="card card--panel">
+            <div class="card__header">
+              <h2>Quick Crop Recommendations</h2>
+              <p>Tap a preset to auto-fill values for common crop conditions.</p>
+            </div>
+            <div class="crop-presets">
+              <button
+                type="button"
+                class="crop-preset-btn"
+                data-crop="Rice"
+                data-n="66"
+                data-p="36"
+                data-k="42"
+                data-temp="28"
+                data-humidity="80"
+                data-ph="6.2"
+                data-rainfall="220"
+              >
+                <img class="crop-preset-thumb" src="https://commons.wikimedia.org/wiki/Special:FilePath/Rice_Field.jpg?width=320" alt="Rice crop" loading="lazy" />
+                <span>Rice</span>
+              </button>
+              <button
+                type="button"
+                class="crop-preset-btn"
+                data-crop="Wheat"
+                data-n="56"
+                data-p="32"
+                data-k="35"
+                data-temp="20"
+                data-humidity="60"
+                data-ph="6.8"
+                data-rainfall="120"
+              >
+                <img class="crop-preset-thumb" src="https://commons.wikimedia.org/wiki/Special:FilePath/Field_of_ripe_wheat_at_Willingale,_Essex,_England.jpg?width=320" alt="Wheat crop" loading="lazy" />
+                <span>Wheat</span>
+              </button>
+              <button
+                type="button"
+                class="crop-preset-btn"
+                data-crop="Maize"
+                data-n="60"
+                data-p="34"
+                data-k="38"
+                data-temp="26"
+                data-humidity="68"
+                data-ph="6.5"
+                data-rainfall="160"
+              >
+                <img class="crop-preset-thumb" src="https://commons.wikimedia.org/wiki/Special:FilePath/A_field_of_maize_-_geograph.org.uk_-_231188.jpg?width=320" alt="Maize crop" loading="lazy" />
+                <span>Maize</span>
+              </button>
+              <button
+                type="button"
+                class="crop-preset-btn"
+                data-crop="Cotton"
+                data-n="50"
+                data-p="30"
+                data-k="40"
+                data-temp="29"
+                data-humidity="58"
+                data-ph="7.2"
+                data-rainfall="140"
+              >
+                <img class="crop-preset-thumb" src="https://commons.wikimedia.org/wiki/Special:FilePath/Cotton_field_kv05.jpg?width=320" alt="Cotton crop" loading="lazy" />
+                <span>Cotton</span>
+              </button>
+              <button
+                type="button"
+                class="crop-preset-btn"
+                data-crop="Sugarcane"
+                data-n="75"
+                data-p="38"
+                data-k="50"
+                data-temp="29"
+                data-humidity="78"
+                data-ph="6.7"
+                data-rainfall="230"
+              >
+                <img class="crop-preset-thumb" src="https://commons.wikimedia.org/wiki/Special:FilePath/Sugarcane_field.jpg?width=320" alt="Sugarcane crop" loading="lazy" />
+                <span>Sugarcane</span>
+              </button>
+              <button
+                type="button"
+                class="crop-preset-btn"
+                data-crop="Soybean"
+                data-n="55"
+                data-p="36"
+                data-k="42"
+                data-temp="27"
+                data-humidity="70"
+                data-ph="6.6"
+                data-rainfall="180"
+              >
+                <img class="crop-preset-thumb" src="https://commons.wikimedia.org/wiki/Special:FilePath/Soybean.USDA.jpg?width=320" alt="Soybean crop" loading="lazy" />
+                <span>Soybean</span>
+              </button>
+            </div>
+          </article>
+          <article class="card card--accent">
+            <div class="card__header">
+              <h2>Recommendation Insight</h2>
+            </div>
+            <p id="crop-insight" class="card__text">
+              Strong alignment with rainfall expectations, nutrient balance, and
+              temperature stability across the next 6 weeks.
+            </p>
+          </article>
+          <article class="card card--secondary">
+            <div class="card__header">
+              <h2>Action Tip</h2>
+            </div>
+            <p class="card__text">
+              Use the history tab to track how recommendations shift with soil
+              updates and seasonal changes.
+            </p>
+          </article>
+        </section>
+      </main>
+    </div>
+    <script src="./app.js?v=20260516b"></script>
+  </body>
+</html>
+
